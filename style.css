@@ -1,0 +1,89 @@
+/* design */
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+/* show box on center  */
+.container{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: wrap;
+}
+.display-music{
+    background: #ffe0e5;
+    width: 400px;
+    padding: 25px 15px;
+    text-align: center;
+
+}
+ nav{
+
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    
+}
+nav .nav-icons{
+
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    background-color: #fff;
+    color: #f53193;
+    box-shadow: 0 0 0 rgba(255,26,26,0.22);
+
+}
+
+img{
+    border-radius: 50%;
+    margin-bottom: 10px;
+    border: 5px solid white;
+}
+.song-name{
+    font-size: small;
+}
+.singer{
+    font-size: xx-small;
+}
+#range{
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    background: #f53193;
+    border-radius: 4px;
+    cursor: pointer;
+}
+#range::-webkit-slider-thumb{
+    -webkit-appearance: none;
+    background: #f53193;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 8px solid white;
+    box-shadow: 0 5px 5px rgba(255,26,26,0.22);
+    
+}
+.controls{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding: 0 20px;
+}
+.controls div,a{
+    border-radius: 50%;
+    background: #ffff;
+    color: #f53193;
+    width: 50px;
+    height: 50px;
+    line-height: 50px;
+    cursor: pointer;
+
+}
+.controls div:nth-child(2){
+    transform: scale(1.5);
+}

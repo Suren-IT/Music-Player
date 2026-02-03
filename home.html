@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+      <!--  create main content  -->
+      <div class="display-music">
+            <!-- create nav bar  -->
+             <nav>
+                <div class="nav-icons">
+                     <i class="fa-solid fa-arrow-left"></i>
+                </div>
+                <div class="nav-icons">
+                    <i class="fa-solid fa-bars"></i>
+                </div>   
+             </nav>
+            <img src="song.webp" alt="thalapathy song" id="imgid1">
+            <h1 class="song-name">Thalapathy song</h1>
+            <p class="singer">Aniruth musician</p>
+            <audio src="Oru_Pere_Varalaaru.mp3"  id="song"></audio>
+            <audio src="Thalapathy_Kacheri.mp3"  id="song2"></audio>
+            <input type="range" id="range">
+
+        <div class="controls">
+            <div><i onclick="atStart()" class="fa-solid fa-backward" id="bckbtn"></i></div>
+            <div><i onclick="playPause()" class="fa-solid fa-play" id="play"></i></div>
+            <div><i onclick="frdbt()" class="fa-solid fa-forward"></i></div>
+        </div>
+
+      </div>
+    </div>
+    
+    
+      
+</body>
+<script>
+    let range = document.getElementById("range");
+    let song = document.getElementById("song");
+    let ctrlIcon = document.getElementById("play");
+    let bckbtn = document.getElementById("bckbtn");
+    let frtbtn = document.getElementById("frtbbt"); 
+    let imgid1 = document.getElementById("imgid1");
+ 
+    song.onloadedmetadata = function () {
+        range.max = song.duration;
+        range.value = song.currentTime;
+
+    }
+    function playPause(){
+        if (ctrlIcon.classList.contains("fa-pause")) {
+            song.pause();//by default to stop the song and also need to update the ctrlIcon
+            ctrlIcon.classList.remove("fa-pause");
+            ctrlIcon.classList.add("fa-play");
+        }
+        else{
+            song.play();
+            ctrlIcon.classList.remove("fa-play");
+            ctrlIcon.classList.add("fa-pause");
+        }
+    }
+
+    //to get the range bar to match
+    // I already set range.value = song.currentTime 
+    if (song.play()) {
+        
+        setInterval( () => {
+            range.value = song.currentTime;
+        },500)
+    }
+    range.onchange = function () {
+        song.play();
+        song.currentTime = range.value;
+        ctrlIcon.classList.add("fa-pause");
+        ctrlIcon.classList.remove("fa-play");
+
+        
+    }
+    function atStart() {
+        if (song.currentTime < 0.5) {
+            song.pause();
+            song=document.getElementById("song");
+             song.currentTime=0;
+             imgd1= document.getElementById("imgid1").src = "song.webp";
+            song.play();
+        }
+        else{
+            range.value=0;
+            song.currentTime =  range.value; 
+        }
+        
+    }
+    function frdbt(){
+       // update the second value 
+      song.pause();
+      song=document.getElementById("song2");
+        imgd1= document.getElementById("imgid1").src = "song2.webp";
+        song.currentTime=0;
+      song.play();
+
+    }
+</script>
+</html>
